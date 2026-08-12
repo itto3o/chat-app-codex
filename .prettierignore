@@ -1,0 +1,24 @@
+# 패키지 설치 결과물
+node_modules/
+
+# 빌드 결과물
+.next/
+dist/
+build/
+out/
+
+# 테스트 커버리지 결과물
+coverage/
+
+# 자동 생성 파일 — Prettier로 서식을 맞출 필요가 없음
+pnpm-lock.yaml
+apps/web/next-env.d.ts
+
+# 비밀값 파일 — 열지 않음
+.env
+.env.*
+!.env.example
+
+# 작업 문서(docs/) — Prettier의 markdown 서식 규칙이 "13~20시간"을 "13~~20시간"(취소선 기호)으로
+# 잘못 바꾸는 등 뜻을 바꿔버리는 부작용이 있어 제외합니다. "코드 서식 정리"는 코드(apps/)만 대상으로 합니다.
+docs/
