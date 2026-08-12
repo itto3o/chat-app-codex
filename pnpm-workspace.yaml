@@ -1,0 +1,9 @@
+packages:
+  - 'apps/*'
+
+# Next.js(apps/web)가 쓰는 sharp(이미지 최적화)·unrs-resolver(oxc 리졸버) 패키지는
+# 설치 후 실행되는 빌드 스크립트가 있지만, 지금 이 프로젝트(로컬 개발·빈 화면)에는
+# 필요하지 않으므로 실행하지 않습니다. (create-next-app이 기본으로 정한 값)
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

@@ -1,0 +1,64 @@
+# 비밀값 파일 — 구글 OAuth 키, DB 비밀번호, 토큰 서명 키 등이 들어있어 절대 올리면 안 됨
+.env
+.env.*
+# .env로 끝나는 모든 파일도 막음 — 앞 이름이 뭐든(예: secrets.env, db-password.env) 비밀값을 담을 수 있음 (P2 보안 강화, 2026-08-12)
+*.env
+
+# 이름에 '시크릿/자격증명/비밀번호' 낌새가 있는 설정·데이터 파일 — 실수로 만든 비밀값 파일이 새는 것을 막음 (P2 보안 강화, 2026-08-12)
+# ⚠️ .ts/.js 같은 소스 코드 확장자는 일부러 뺐습니다 — auth 도메인에 만들 예정인 secret.service.ts, reset-password.controller.ts 같은
+#    정상 코드 파일까지 git에서 숨겨지면 안 되기 때문입니다. 실제 비밀값은 보통 json/yml/yaml/txt 같은 설정·데이터 파일로 새므로 그 확장자만 막습니다.
+*secret*.json
+*secret*.yml
+*secret*.yaml
+*secret*.txt
+*credential*.json
+*credential*.yml
+*credential*.yaml
+*credential*.txt
+*password*.json
+*password*.yml
+*password*.yaml
+*password*.txt
+
+# 인증서·개인키 파일 — 이 프로젝트는 로컬 http만 쓰고 TLS 인증서를 쓰지는 않지만, 실수로 들어오면 안 되는 민감한 파일이라 미리 막음 (P2 보안 강화, 2026-08-12)
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# npm 로그인 토큰이 담길 수 있는 설정 파일 — npm login이나 사설 패키지 인증을 하면 토큰이 든 .npmrc가 만들어질 수 있어 미리 막음 (P3 권고 반영, tester, 2026-08-12)
+.npmrc
+
+# 단, 값이 비어있는 예시 파일은 다른 사람이 참고할 수 있게 예외로 추적함
+# 이 줄은 반드시 위의 모든 제외 규칙보다 아래에 있어야 합니다 — git의 .gitignore는 "나중 줄이 이긴다" 규칙이라, 위에 있으면 새 패턴에 가려질 수 있습니다.
+!.env.example
+
+# 패키지 설치 결과물 — 용량이 크고 언제든 다시 설치 가능해서 올리지 않음
+node_modules/
+
+# 빌드 결과물 — 소스 코드로부터 다시 만들 수 있어서 올리지 않음
+.next/
+dist/
+
+# 데이터베이스 데이터 폴더 — docker-compose로 띄운 PostgreSQL이 저장하는 실제 데이터
+postgres-data/
+.docker-data/
+
+# 명령 실행 중 생긴 찌꺼기 파일 (예: bash.exe.stackdump) — 프로그램 오류 시 자동 생성됨
+*.stackdump
+
+# 로그 파일 — 실행 중 남는 기록이라 코드가 아님
+*.log
+
+# macOS 탐색기가 자동으로 만드는 숨김 파일 — 이 프로젝트와 무관
+.DS_Store
+
+# Windows 탐색기가 폴더 미리보기용으로 자동으로 만드는 파일 — 이 프로젝트와 무관
+Thumbs.db
+
+# 테스트 커버리지 결과물 — 테스트 실행할 때마다 다시 만들어짐
+coverage/
+
+# Turborepo 캐시 폴더 — 빌드 속도를 위한 임시 캐시라 다시 만들 수 있음
+.turbo/
